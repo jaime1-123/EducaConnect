@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Boletim Detalhado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2563eb; --bg: #f8fafc; --white: #ffffff; --border: #e2e8f0; --danger: #ef4444; --success: #22c55e; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; padding: 20px; }
+        
+        .container { max-width: 1000px; margin: 0 auto; background: var(--white); padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        
+        .boletim-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--bg); padding-bottom: 20px; margin-bottom: 20px; }
+        
+        /* Tabela de Notas */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { text-align: left; padding: 12px; background: #f1f5f9; color: #64748b; font-size: 0.8rem; text-transform: uppercase; }
+        td { padding: 15px 12px; border-bottom: 1px solid #f1f5f9; font-size: 0.95rem; }
+
+        /* Indicadores de Nota */
+        .nota-box { display: inline-block; padding: 4px 10px; border-radius: 6px; font-weight: 700; min-width: 35px; text-align: center; }
+        .nota-alta { background: #dcfce7; color: #166534; }
+        .nota-media { background: #fef9c3; color: #854d0e; }
+        .nota-baixa { background: #fee2e2; color: #991b1b; }
+
+        /* Barra de Progresso Visual */
+        .progress-bg { background: #e2e8f0; border-radius: 10px; height: 8px; width: 100px; display: inline-block; vertical-align: middle; }
+        .progress-fill { background: var(--primary); height: 100%; border-radius: 10px; transition: 0.5s; }
+
+        .btn-print { background: #1e293b; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        @media print { .btn-print, .nav-back { display: none; } }
+    
+    .top-nav {
+        background: white;
+        padding: 10px 20px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        margin-bottom: 20px;
+    }
+
+    .btn-voltar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: #2563eb;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 8px 15px;
+        border-radius: 8px;
+        transition: background 0.2s;
+    }
+
+    .btn-voltar:hover {
+        background: #eff6ff;
+    }
+
+    .user-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.85rem;
+        color: #64748b;
+    }
+
+
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="boletim-header">
+            <div>
+                <h1 style="margin: 0; color: var(--primary);">Boletim de Aproveitamento</h1>
+                <p style="color: #64748b;">Ano Letivo 2025/2026 | 2º Trimestre</p>
+            </div>
+            <button class="btn-print" onclick="window.print()">🖨️ Gerar PDF / Imprimir</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Disciplina</th>
+                    <th>Teste 1</th>
+                    <th>Teste 2</th>
+                    <th>Trabalho</th>
+                    <th>Média</th>
+                    <th>Faltas</th>
+                    <th>Aproveitamento</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-boletim">
+                </tbody>
+        </table>
+
+        <div style="margin-top: 30px; padding: 20px; background: #eff6ff; border-radius: 10px;">
+            <h4 style="margin-top: 0; color: var(--primary);">Parecer do Diretor de Turma</h4>
+            <p style="font-size: 0.9rem; color: #1e293b; line-height: 1.5;">
+                O aluno apresenta um desempenho consistente nas áreas de línguas. Recomenda-se um reforço extra na disciplina de Matemática para consolidar os conceitos do 2º trimestre. Comportamento exemplar.
+            </p>
+        </div>
+    </div>
+    <br>
+<nav class="top-nav">
+    <a href="index.html" class="btn-voltar">
+        <span>⬅</span> Voltar ao Início
+    </a>
+    
+    <div class="user-badge">
+        <span>André Silva (9º A)</span>
+        <div style="width: 32px; height: 32px; background: #cbd5e1; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            👤
+        </div>
+    </div>
+</nav>
+    <script>
+        const disciplinas = [
+            { nome: "Matemática", t1: 10, t2: 12, trab: 14, faltas: 3 },
+            { nome: "Português", t1: 16, t2: 15, trab: 18, faltas: 0 },
+            { nome: "Física", t1: 11, t2: 13, trab: 12, faltas: 1 },
+            { nome: "História", t1: 14, t2: 16, trab: 15, faltas: 2 },
+            { nome: "Inglês", t1: 18, t2: 19, trab: 17, faltas: 0 }
+        ];
+
+        function getClasseNota(nota) {
+            if(nota >= 14) return 'nota-alta';
+            if(nota >= 10) return 'nota-media';
+            return 'nota-baixa';
+        }
+
+        function renderBoletim() {
+            const lista = document.getElementById('corpo-boletim');
+            lista.innerHTML = disciplinas.map(d => {
+                const media = ((d.t1 + d.t2 + d.trab) / 3).toFixed(1);
+                const percProgresso = (media / 20) * 100;
+                
+                return `
+                    <tr>
+                        <td><strong>${d.nome}</strong></td>
+                        <td>${d.t1}</td>
+                        <td>${d.t2}</td>
+                        <td>${d.trab}</td>
+                        <td><span class="nota-box ${getClasseNota(media)}">${media}</span></td>
+                        <td style="color: ${d.faltas > 2 ? 'red' : 'inherit'}">${d.faltas}</td>
+                        <td>
+                            <div class="progress-bg">
+                                <div class="progress-fill" style="width: ${percProgresso}%"></div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        renderBoletim();
+    </script>
+</body>
+</html>

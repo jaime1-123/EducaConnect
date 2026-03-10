@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Definições</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2563eb; --bg: #f8fafc; --white: #ffffff; --border: #e2e8f0; --text: #1e293b; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; color: var(--text); }
+
+        /* Navbar de Voltar */
+        .top-nav { background: white; padding: 15px 30px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+        .btn-voltar { text-decoration: none; color: var(--primary); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        
+        .settings-card { background: var(--white); border-radius: 12px; border: 1px solid var(--border); padding: 30px; margin-bottom: 20px; }
+        .settings-section { margin-bottom: 30px; border-bottom: 1px solid #f1f5f9; padding-bottom: 20px; }
+        .settings-section:last-child { border: none; }
+        
+        h2 { font-size: 1.1rem; margin-bottom: 20px; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+
+        /* Estilo Form */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: #64748b; }
+        input[type="text"], input[type="email"], input[type="password"], select {
+            width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; outline: none; transition: 0.2s;
+        }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+
+        /* Switch de Notificações */
+        .switch-group { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .switch { position: relative; display: inline-block; width: 44px; height: 22px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .btn-save { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; transition: 0.3s; }
+        .btn-save:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="index.html" class="btn-voltar"><span>⬅</span> Voltar ao Dashboard</a>
+        <div style="font-weight: 600; color: #64748b;">Definições da Conta</div>
+    </nav>
+
+    <div class="container">
+        <h1>Configurações</h1>
+        
+        <div class="settings-card">
+            <div class="settings-section">
+                <h2>👤 Perfil Pessoal</h2>
+                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
+                    <div style="width: 80px; height: 80px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem;">👤</div>
+                    <button style="font-size: 0.8rem; background: none; border: 1px solid var(--border); padding: 5px 10px; border-radius: 5px; cursor: pointer;">Alterar Foto</button>
+                </div>
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" value="Jaime Ribeiro jaime">
+                </div>
+                <div class="form-group">
+                    <label>E-mail Principal</label>
+                    <input type="email" value="jaimecelina26@email.com">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2>🔔 Notificações</h2>
+                <div class="switch-group">
+                    <div>
+                        <span style="display: block; font-weight: 600;">Alertas de Faltas</span>
+                        <small style="color: #64748b;">Receber e-mail instantâneo se o aluno faltar.</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="switch-group">
+                    <div>
+                        <span style="display: block; font-weight: 600;">Notas Lançadas</span>
+                        <small style="color: #64748b;">Notificar quando um novo teste for publicado.</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2>🔒 Segurança</h2>
+                <div class="form-group">
+                    <label>Nova Palavra-passe</label>
+                    <input type="password" placeholder="••••••••">
+                </div>
+                <button class="btn-save" onclick="alert('Definições guardadas com sucesso!')">Guardar Alterações</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

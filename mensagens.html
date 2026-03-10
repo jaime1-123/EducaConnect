@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Mensagens</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2563eb; --bg: #f8fafc; --white: #ffffff; --border: #e2e8f0; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; display: flex; height: 100vh; overflow: hidden; }
+
+        /* Sidebar Reutilizada */
+        nav { width: 250px; background: var(--white); border-right: 1px solid var(--border); padding: 2rem 1rem; }
+        .logo { color: var(--primary); font-weight: 800; font-size: 1.5rem; margin-bottom: 2rem; }
+        .menu-item { padding: 0.8rem; border-radius: 8px; cursor: pointer; color: #64748b; list-style: none; margin-bottom: 5px; }
+        .active { background: #eff6ff; color: var(--primary); font-weight: 600; }
+
+        /* Layout do Chat */
+        .chat-container { display: flex; flex: 1; background: var(--white); margin: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+        
+        /* Lista de Conversas */
+        .contacts-list { width: 300px; border-right: 1px solid var(--border); overflow-y: auto; }
+        .contact-item { padding: 15px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: 0.2s; }
+        .contact-item:hover { background: #f8fafc; }
+        .contact-item.selected { background: #f1f5f9; border-left: 4px solid var(--primary); }
+        .contact-name { font-weight: 600; font-size: 0.9rem; display: block; }
+        .last-msg { font-size: 0.8rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Área da Mensagem */
+        .message-area { flex: 1; display: flex; flex-direction: column; }
+        .chat-header { padding: 15px 20px; border-bottom: 1px solid var(--border); font-weight: 600; }
+        .chat-history { flex: 1; padding: 20px; overflow-y: auto; background: #fafafa; }
+        
+        .bubble { max-width: 70%; padding: 10px 15px; border-radius: 15px; margin-bottom: 10px; font-size: 0.9rem; line-height: 1.4; }
+        .sent { background: var(--primary); color: white; align-self: flex-end; margin-left: auto; border-bottom-right-radius: 2px; }
+        .received { background: #e2e8f0; color: #1e293b; border-bottom-left-radius: 2px; }
+
+        /* Input de Texto */
+        .chat-input-area { padding: 15px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+        input[type="text"] { flex: 1; padding: 12px; border: 1px solid var(--border); border-radius: 25px; outline: none; }
+        .btn-send { background: var(--primary); color: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; }
+    .top-nav {
+        background: white;
+        padding: 10px 20px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        margin-bottom: 20px;
+    }
+
+    .btn-voltar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: #2563eb;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 8px 15px;
+        border-radius: 8px;
+        transition: background 0.2s;
+    }
+
+    .btn-voltar:hover {
+        background: #eff6ff;
+    }
+
+  
+   </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">EduConnect 🎓</div>
+        <ul>           <li class="menu-item">
+    <a href="index.html" style="text-decoration: none; color: inherit; display: block; width: 100%;">
+        🏠 Início
+    </a>
+            
+            <li class="menu-item"><a href="notas.html" style="text-decoration: none; color: inherit; display: block; width: 100%;">
+       📚 Notas</li>
+                 <li class="menu-item"><a href="calendario.html" style="text-decoration: none; color: inherit; display: block; width: 100%;">
+        🗓️ Horário</li>
+    </a>
+            <li class="menu-item active">💬 Mensagens</li>
+            <li class="menu-item"><a href="difinicocoes.html" style="text-decoration: none; color: inherit; display: block; width: 100%;" >⚙️ Definições</li>
+        
+      
+    
+    </a>
+</nav>
+    </ul>
+    </div>
+</nav>
+    </nav>
+
+    <div class="chat-container">
+        <div class="contacts-list">
+            <div class="contact-item selected">
+                <span class="contact-name">Prof. Ricardo (Matemática)</span>
+                <span class="last-msg">O André portou-se muito bem hoje...</span>
+            </div>
+            <div class="contact-item">
+                <span class="contact-name">Secretaria Geral</span>
+                <span class="last-msg">O recibo da mensalidade está pronto.</span>
+            </div>
+            <div class="contact-item">
+                <span class="contact-name">Direção Pedagógica</span>
+                <span class="last-msg">Convocatória para a reunião anual.</span>
+            </div>
+        </div>
+
+        <div class="message-area">
+            <div class="chat-header">Prof. Ricardo (Matemática)</div>
+            <div class="chat-history" id="chatBox">
+                <div class="bubble received">Boa tarde, Sr. Encarregado. Gostaria de informar que o André melhorou imenso na participação em aula.</div>
+                <div class="bubble sent">Fico muito contente por saber! Ele tem estudado bastante em casa.</div>
+                <div class="bubble received">Excelente. Vou enviar a ficha de revisão para o próximo teste por aqui.</div>
+            </div>
+            
+            <form class="chat-input-area" onsubmit="enviarMensagem(event)">
+                <input type="text" id="msgInput" placeholder="Escreva a sua mensagem aqui...">
+                <button type="submit" class="btn-send">➤</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function enviarMensagem(e) {
+            e.preventDefault();
+            const input = document.getElementById('msgInput');
+            const chatBox = document.getElementById('chatBox');
+            
+            if(input.value.trim() !== "") {
+                const novaMsg = document.createElement('div');
+                novaMsg.className = 'bubble sent';
+                novaMsg.innerText = input.value;
+                chatBox.appendChild(novaMsg);
+                
+                input.value = "";
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+                // Simulação de Resposta Automática
+                setTimeout(() => {
+                    const resposta = document.createElement('div');
+                    resposta.className = 'bubble received';
+                    resposta.innerText = "Recebido! Responderei assim que possível.";
+                    chatBox.appendChild(resposta);
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>

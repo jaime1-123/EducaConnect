@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Painel do Encarregado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --bg: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: #1e293b; display: flex; }
+
+        /* Sidebar */
+        nav { width: 250px; height: 100vh; background: var(--white); border-right: 1px solid #e2e8f0; padding: 2rem 1rem; position: fixed; }
+        .logo { color: var(--primary); font-weight: 800; font-size: 1.5rem; margin-bottom: 2rem; display: flex; align-items: center; }
+        .menu-item { padding: 0.8rem; border-radius: 8px; cursor: pointer; color: var(--secondary); transition: 0.3s; margin-bottom: 0.5rem; list-style: none; }
+        .menu-item:hover, .active { background: #eff6ff; color: var(--primary); font-weight: 600; }
+
+        /* Main Content */
+        main { margin-left: 250px; width: calc(100% - 250px); padding: 2rem; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        
+        /* Cards de Resumo */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .card { background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .card h3 { font-size: 0.8rem; color: var(--secondary); text-transform: uppercase; }
+        .card .value { font-size: 1.8rem; font-weight: 700; margin-top: 0.5rem; color: var(--primary); }
+
+        /* Feed de Atividades */
+        .feed-container { background: var(--white); padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .feed-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #f1f5f9; }
+        .icon-circle { width: 40px; height: 40px; border-radius: 50%; background: #eff6ff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        .feed-info h4 { font-size: 1rem; margin-bottom: 0.2rem; }
+        .feed-info p { font-size: 0.9rem; color: var(--secondary); }
+
+        /* Estilo do Botão Dinâmico */
+        .btn-update { background: var(--primary); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">EduConnect 🎓</div>
+        <ul>
+            <li class="menu-item active">🏠 Início</li>
+            <li class="menu-item"><a href="notas.html" style="text-decoration: none; color: inherit; display: block; width: 100%;">
+       📚 Notas e Faltas</li>
+            <li class="menu-item"><a href="calendario.html" style="text-decoration: none; color: inherit; display: block; width: 100%;">
+        🗓️ Horário</li>
+    </a>
+        
+            <li class="menu-item">
+    <a href="mensagens.html" style="text-decoration: none; color: inherit; display: block; width: 100%;">
+        💬 Mensagens
+    </a>
+</li> <li class="menu-item">
+    <a href="difinicocoes.html" style="text-decoration: none; color: inherit; display: block; width: 100%;">
+        Perfil
+    </a>
+</li>
+            <li class="menu-item" style="margin-top: 2rem; color: #ef4444;">🚪 Sair</li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <div>
+                <h1>Olá, Sr. Encarregado</h1>
+                <p style="color: var(--secondary)">Acompanhe o progresso de <strong>André Silva</strong> (9º Ano A)</p>
+            </div>
+            <button class="btn-update" onclick="atualizarDados()">🔄 Atualizar Dados</button>
+        </header>
+
+        <section class="stats-grid">
+            <div class="card">
+                <h3>Média Geral</h3>
+                <div class="value" id="media">15.5</div>
+                <p style="color: var(--success); font-size: 0.8rem;">↑ 0.5 este mês</p>
+            </div>
+            <div class="card">
+                <h3>Assiduidade</h3>
+                <div class="value">92%</div>
+                <p style="color: var(--secondary); font-size: 0.8rem;">2 faltas justificadas</p>
+            </div>
+            <div class="card">
+                <h3>Próximo Teste</h3>
+                <div class="value" style="font-size: 1.2rem; color: var(--warning);">Matemática</div>
+                <p style="color: var(--secondary); font-size: 0.8rem;">Amanhã, 08:30h</p>
+            </div>
+        </section>
+
+        <h2>Últimas Atualizações</h2>
+        <div class="feed-container" id="feed">
+            </div>
+    </main>
+
+    <script>
+        // Dados de exemplo que viriam de um banco de dados
+        const notificacoes = [
+            { icon: '📝', titulo: 'Nota de Português Lançada', desc: 'O aluno obteve 17/20 no teste de gramática.', tempo: 'Há 2 horas' },
+            { icon: '📢', titulo: 'Aviso da Direção', desc: 'Reunião de Pais agendada para sexta-feira às 17h.', tempo: 'Há 5 horas' },
+            { icon: '📖', titulo: 'Novo TPC de História', desc: 'Tema: A Revolução Industrial. Entrega até 15/05.', tempo: 'Ontem' }
+        ];
+
+        // Função para carregar o feed
+        function carregarFeed() {
+            const container = document.getElementById('feed');
+            container.innerHTML = notificacoes.map(item => `
+                <div class="feed-item">
+                    <div class="icon-circle">${item.icon}</div>
+                    <div class="feed-info">
+                        <h4>${item.titulo}</h4>
+                        <p>${item.desc}</p>
+                        <small style="color: #94a3b8">${item.tempo}</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Simulação de interação em tempo real
+        function atualizarDados() {
+            const mediaElement = document.getElementById('media');
+            let novaMedia = (Math.random() * (18 - 14) + 14).toFixed(1);
+            mediaElement.innerText = novaMedia;
+            alert('Dados escolares sincronizados com o servidor da escola!');
+        }
+
+        // Iniciar plataforma
+        carregarFeed();
+    </script>
+</body>
+</html>

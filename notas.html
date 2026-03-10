@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Portal do Professor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2563eb; --bg: #f8fafc; --white: #ffffff; --border: #e2e8f0; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; display: flex; }
+        
+        /* Sidebar Slim */
+        nav { width: 80px; height: 100vh; background: #1e293b; display: flex; flex-direction: column; align-items: center; padding: 20px 0; position: fixed; }
+        .nav-icon { color: white; font-size: 1.5rem; margin-bottom: 30px; cursor: pointer; opacity: 0.7; text-decoration: none; }
+        .nav-icon:hover { opacity: 1; }
+
+        /* Content */
+        main { margin-left: 80px; width: 100%; padding: 40px; }
+        
+        /* Botão Voltar */
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            transition: 0.2s;
+        }
+        .btn-voltar:hover { opacity: 0.7; }
+
+        .header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        
+        /* Filtros */
+        .filters { display: flex; gap: 15px; margin-bottom: 20px; }
+        select { padding: 10px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; }
+
+        /* Tabela Acadêmica */
+        .table-container { background: var(--white); border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: #f1f5f9; padding: 15px; color: #64748b; font-size: 0.85rem; text-transform: uppercase; }
+        td { padding: 15px; border-bottom: 1px solid #f1f5f9; }
+        
+        /* Inputs de Notas */
+        .input-nota { width: 60px; padding: 8px; border: 1px solid var(--border); border-radius: 4px; text-align: center; font-weight: 600; }
+        .input-nota:focus { border-color: var(--primary); outline: none; background: #eff6ff; }
+
+        /* Status de Falta */
+        .btn-falta { padding: 6px 12px; border-radius: 20px; border: none; cursor: pointer; font-size: 0.75rem; font-weight: bold; transition: 0.2s; }
+        .presente { background: #dcfce7; color: #166534; }
+        .ausente { background: #fee2e2; color: #991b1b; }
+
+        .btn-save { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; float: right; margin-top: 20px; }
+        .btn-save:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-icon" title="Voltar ao Início">🎓</a>
+         <a href="calendario.html" class="nav-icon" title="Voltar ao Início">📅</a>
+     <a href="mensagens.html" class="nav-icon" title="Voltar ao Início">💬</a>
+         <a href="painel.html" class="nav-icon" title="Voltar ao Início">⚙️</a>
+    </nav>
+
+    <main>
+        <a href="index.html" class="btn-voltar">⬅ Voltar ao Dashboard Principal</a>
+
+        <div class="header-flex">
+            <div>
+                <h1>Lançamento de Notas</h1>
+                <p style="color: #64748b">Professor: Dr. Ricardo Fonseca | Disciplina: Matemática</p>
+            </div>
+            <div class="filters">
+                <select id="turma">
+                    <option>9º Ano A</option>
+                    <option>9º Ano B</option>
+                </select>
+                <select>
+                    <option>1º Trimestre</option>
+                    <option>2º Trimestre</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nº</th>
+                        <th>Nome do Aluno</th>
+                        <th>Teste 1 (60%)</th>
+                        <th>Trabalho (30%)</th>
+                        <th>Comport. (10%)</th>
+                        <th>Presença Hoje</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-alunos">
+                </tbody>
+            </table>
+        </div>
+
+        <button class="btn-save" onclick="salvar()">💾 Gravar Dados no Sistema</button>
+    </main>
+
+    <script>
+        const alunos = [
+            { id: 1, nome: "André Silva", n1: 15, n2: 14, n3: 18, status: "presente" },
+            { id: 2, nome: "Beatriz Oliveira", n1: 12, n2: 16, n3: 15, status: "presente" },
+            { id: 3, nome: "Carlos Eduardo", n1: 8, n2: 10, n3: 12, status: "ausente" },
+            { id: 4, nome: "Daniela Costa", n1: 18, n2: 19, n3: 20, status: "presente" }
+        ];
+
+        function renderizarAlunos() {
+            const tbody = document.getElementById('lista-alunos');
+            tbody.innerHTML = alunos.map(aluno => `
+                <tr>
+                    <td>${aluno.id}</td>
+                    <td><strong>${aluno.nome}</strong></td>
+                    <td><input type="number" class="input-nota" value="${aluno.n1}"></td>
+                    <td><input type="number" class="input-nota" value="${aluno.n2}"></td>
+                    <td><input type="number" class="input-nota" value="${aluno.n3}"></td>
+                    <td>
+                        <button class="btn-falta ${aluno.status}" onclick="toggleFalta(this)">
+                            ${aluno.status.toUpperCase()}
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function toggleFalta(btn) {
+            if(btn.classList.contains('presente')) {
+                btn.classList.replace('presente', 'ausente');
+                btn.innerText = 'AUSENTE';
+            } else {
+                btn.classList.replace('ausente', 'presente');
+                btn.innerText = 'PRESENTE';
+            }
+        }
+
+        function salvar() {
+            alert("Sucesso! As notas foram enviadas e os encarregados de educação já podem visualizá-las.");
+        }
+
+        renderizarAlunos();
+    </script>
+</body>
+</html>

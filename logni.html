@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Login Seguro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f1f5f9;
+            --text: #1e293b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh;
+            background: linear-gradient(135deg, #2563eb 0%, #1e293b 100%);
+        }
+
+        .login-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo-login {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Seletor de Perfil */
+        .profile-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+        }
+
+        .profile-opt {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .profile-opt.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: #eff6ff;
+        }
+
+        /* Campos de Input */
+        .input-group {
+            text-align: left;
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-login:hover {
+            background: var(--primary-hover);
+        }
+
+        .forgot-pass {
+            display: block;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo-login">EduConnect 🎓</div>
+        <p class="subtitle">Acesse o portal da sua escola</p>
+
+        <div class="profile-selector">
+            <div class="profile-opt active" onclick="setProfile(this, 'pai')">Pai/Enc.</div>
+            <div class="profile-opt" onclick="setProfile(this, 'prof')">Professor</div>
+            <div class="profile-opt" onclick="setProfile(this, 'adm')">Admin</div>
+        </div>
+
+        <form onsubmit="realizarLogin(event)">
+            <div class="input-group">
+                <label>E-mail ou Código de Utilizador</label>
+                <input type="text" id="user" placeholder="ex: encarregado123" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Palavra-passe</label>
+                <input type="password" id="pass" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-login">Entrar no Sistema</button>
+        </form>
+
+        <a href="#" class="forgot-pass">Esqueceu a senha? Contacte a secretaria.</a>
+    </div>
+
+    <script>
+        let currentProfile = 'pai';
+
+        function setProfile(element, profile) {
+            // Remove classe active de todos
+            document.querySelectorAll('.profile-opt').forEach(opt => opt.classList.remove('active'));
+            // Adiciona ao selecionado
+            element.classList.add('active');
+            currentProfile = profile;
+        }
+
+        function realizarLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById('user').value;
+            
+            // Simulação de lógica de autenticação
+            alert(`A autenticar como ${currentProfile.toUpperCase()}...\nUtilizador: ${user}\n\nConectando ao servidor Java seguro...`);
+            
+            // Aqui você redirecionaria para as telas que criamos antes
+            if(currentProfile === 'pai') {
+                alert("Redirecionando para o Dashboard do Encarregado...");
+            } else {
+                alert("Redirecionando para o Painel do Professor...");
+            }
+        }
+    </script>
+</body>
+</html>
